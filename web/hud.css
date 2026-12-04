@@ -500,7 +500,7 @@ select.hud-input { padding-right: 4px; }
 .hud-sel__spot b { color: var(--text); font-weight: 500; }
 .hud-kv--extra { padding: 2px 0 4px; }
 
-/* Parking Lot in the Needs me panel (same list as /pending). */
+/* Parking Lot in the Needs me panel (the optional outside list). */
 .hud-park { border-top: 1px solid var(--line); margin-top: 4px; padding: 2px 8px 6px; font-size: var(--fs-sm); }
 .hud-park__head { cursor: pointer; padding: 5px 2px; color: var(--text-faint); letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; list-style: none; }
 .hud-park__head::-webkit-details-marker { display: none; }
@@ -542,7 +542,7 @@ select.hud-input { padding-right: 4px; }
 .hud-totals-pop__s { font-size: 11px; color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-totals-pop__empty { padding: 4px 6px; font-size: 11px; color: var(--text-faint); }
 
-/* Calmer start (owner, 2026-11-08): collapsed panels take only their header,
+/* Calmer start: collapsed panels take only their header,
    Totals is capped so Sessions keeps room, and the map stays clear of Record. */
 .hud-panel.is-collapsed { min-height: 0 !important; }
 .hud-panel--totals { max-height: 34%; }

@@ -2,7 +2,6 @@
 // time, playing its death as a short time-lapse (storms, volcanoes, cracking,
 // breaking apart, the star swelling and collapsing in a nova, then the cinder),
 // and cycles to the next. With nothing dying it shows flourishing systems.
-// Owner, 2026-11-08.
 //
 // Its own small engine and canvas (keyboard fly keys stay with the main view).
 // Click the caption to fly to that system; × hides it (remembered on this

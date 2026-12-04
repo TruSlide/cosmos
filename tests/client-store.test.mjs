@@ -73,7 +73,7 @@ test('adapter output passes normalizeState for every mode; dead and husks run th
       assert.equal(n.id, id);
     }
   }
-  // Owner 2026-11-08: dead systems re-run their death cycle every day (visual only):
+  // Dead systems re-run their death cycle every day (visual only):
   // fate 'dying', deathPhase 0..1, aging (idleFor) completes at phase 0.55.
   for (const k of [5, 7]) {
     const d = store.systemState(sid(k), null, {});

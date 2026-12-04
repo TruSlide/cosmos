@@ -629,7 +629,7 @@ export function createPopups(rootEl, { galaxy, store }) {
     head.append(el('span', 'lens-pop__glyph', d.glyph || ''), el('span', 'lens-pop__title', d.title));
     const kindName = (GLOSSARY.objects[d.kind] || {}).name;
     if (kindName && d.kind !== 'galaxy' && d.kind !== 'core' && d.kind !== 'codex' && d.kind !== 'me') head.append(el('span', 'lens-pop__kind', kindName));
-    // Name only (owner, 2026-11-02): the full explanation lives in the Selected panel. Click to open it.
+    // Name only: the full explanation lives in the Selected panel. Click to open it.
     box.append(head);
     box.hidden = false;
     visible = true;

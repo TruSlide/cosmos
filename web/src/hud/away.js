@@ -1,4 +1,4 @@
-// "While you were away" (owner, 2026-11-08): when Cosmos opens after a break,
+// "While you were away": when Cosmos opens after a break,
 // a small card sums up what changed since you last looked, with a short camera
 // tour (about 20 s) through it: what needs you or crashed, what died, what was
 // born, and new leaves on the Tree of Knowledge.

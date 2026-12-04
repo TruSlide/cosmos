@@ -22,7 +22,7 @@ import { IdleHaze } from './objects/haze.js';
 import { Nova, NOVA_START } from './objects/nova.js';
 import { damp } from './lib/math.js';
 
-// Death cycle (state.fate 'dying', deathPhase 0..1, owner 2026-11-08): planets
+// Death cycle (state.fate 'dying', deathPhase 0..1): planets
 // age then break apart (planets.js); the star swells, then collapses in a nova
 // (SWELL_* / NOVA_START), leaving a small cinder; the belt scatters outward.
 const SWELL_START = 0.45;

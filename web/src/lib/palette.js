@@ -5,7 +5,7 @@
 // shaders and the HDR composer expect.
 //
 // NEEDS_ME / NEEDS_ME_CORE (indigo) are reserved for the quasar and its beacons;
-// CRASHED / CRASHED_CORE (electric orange) for crashed sessions (owner, 2026-11-08).
+// CRASHED / CRASHED_CORE (electric orange) for crashed sessions.
 
 import * as THREE from 'three';
 

@@ -16,7 +16,7 @@
 //
 // This file and star.js are the only scene modules allowed to use NEEDS_ME.
 //
-// kind 'crash' (owner, 2026-11-08): the same machinery draws a CRASHED distress
+// kind 'crash': the same machinery draws a CRASHED distress
 // beacon, louder than the quasar: bigger, orange, a fast double-flash strobe
 // with a burst of sparks, and its own edge markers.
 

@@ -5,8 +5,8 @@
 //   skill      ~/.claude/skills/<name>/SKILL.md
 //   rules      CLAUDE.md at the root of each known project
 //   decisions  DECISIONS.md / *playbook*.md in a project or its docs/ folder
-//   kit        rows of ~/.claude/kit.md (mods, connectors, apps, local copies,
-//              scheduled tasks, plugins, tools; skills are already counted above)
+//   kit        optional: rows of a Markdown inventory table named by COSMOS_KIT_FILE
+//              (| Name | Kind | Added | Why | ...); skills are already counted above
 //
 // READ-ONLY. Only names, one-line descriptions (frontmatter `description`, else
 // the first heading) and modification times leave this module; never file bodies.
@@ -122,10 +122,10 @@ export function createKnowledge({ claudeHome = path.join(os.homedir(), '.claude'
         }
       }
     }
-    // Kit registry: one shard per installed thing that is not a skill.
-    const kitFile = path.join(claudeHome, 'kit.md');
+    // Optional tool inventory: one shard per installed thing that is not a skill.
+    const kitFile = process.env.COSMOS_KIT_FILE || '';
     let kitText = '';
-    try { kitText = fs.readFileSync(kitFile, 'utf8'); } catch { /* no kit yet */ }
+    if (kitFile) { try { kitText = fs.readFileSync(kitFile, 'utf8'); } catch { /* not there */ } }
     for (const line of kitText.split('\n')) {
       const cells = line.split('|').map((c) => c.trim());
       if (cells.length < 6 || !cells[1] || cells[1] === 'Name' || /^-+$/.test(cells[1])) continue;

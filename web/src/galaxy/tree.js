@@ -1,10 +1,9 @@
-// The Tree of Knowledge at the galactic center (owner, 2026-11-08; replaces
-// the Codex crystal). As above, so below:
+// The Tree of Knowledge at the galactic center. As above, so below:
 //
 //   Canopy   one branch tip per live session (working, waiting, your move).
 //   Roots    one root tip per dormant or dead session.
 //   Leaves   one glimmering leaf per piece of saved knowledge (memories,
-//            skills, project rules, decision logs, kit), from GET /api/knowledge.
+//            skills, project rules, decision logs, tools), from GET /api/knowledge.
 //
 // The shape is grown procedurally from those counts with a fixed seed, so the
 // same galaxy grows the same tree; branch thickness follows the pipe model

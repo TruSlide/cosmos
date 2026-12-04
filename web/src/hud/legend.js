@@ -92,7 +92,7 @@ function sections(storm) {
       { art: 'core', tone: 'plain', name: 'Galactic core', means: 'The fixed landmark at the center. Its glow is how hard everything is working; its ring has 24 hour ticks, the bright one is the current hour.',
         data: 'Summed activity of running sessions; the data clock\'s local hour.' },
       { art: 'codex', tone: 'plain', name: 'The Tree of Knowledge', means: 'As above, so below: branches above are your living sessions, roots below the dormant and finished ones. Its leaves are your saved knowledge; a gold beam flies in and a new leaf grows when a session saves something.',
-        data: 'Live and other session counts; read-only list of memories, skills, kit, CLAUDE.md and DECISIONS.md / playbooks. Names only.' },
+        data: 'Live and other session counts; read-only list of memories, skills, tools, CLAUDE.md and DECISIONS.md / playbooks. Names only.' },
       { art: 'me', tone: 'plain', name: 'You (pearl star)', means: 'You, orbiting the tree. A thread of light runs to every session that needs you; small moons around you are your Parking Lot (pearl: waiting on you, teal: ready when you are, grey: parked).',
         data: 'Sessions in the needs-me state.' },
       { art: 'arm', tone: 'plain', name: 'Shared-file lines', means: 'Faint lines join sessions that edited the same files (normal when one job is split up). A pulsing amber line means two live sessions edited the same file within 30 minutes: one may overwrite the other.',

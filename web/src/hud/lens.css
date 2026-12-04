@@ -281,6 +281,6 @@ mark.lens-mark { box-shadow: inset 0 -1px 0 currentColor; }
   .lens-diag { transform: none; }
 }
 
-/* Name tag (owner, 2026-11-02): the hover popup is just the name; details are in the Selected panel. */
+/* Name tag: the hover popup is just the name; details are in the Selected panel. */
 .lens-pop { padding: 3px 9px; border-radius: 999px; font-size: var(--fs-sm); }
 .lens-pop__head { margin-bottom: 0; }

@@ -3,7 +3,7 @@
 //
 // One change is allowed, nothing else:
 //   - cleanupPeriodDays: an integer 1..3650 (how long Claude Code keeps transcripts)
-// (The launch-prompt hook was removed at the owner's request, 2026-11-05/08.)
+// (The launch-prompt hook was removed.)
 // Every apply re-reads the file, refuses if it changed since the preview
 // (hash), copies the exact current bytes to cosmos/cache/backups/ first, then
 // writes through settings.json.cosmos-tmp + rename. Other keys keep their order.

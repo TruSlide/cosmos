@@ -219,7 +219,7 @@ function setGlyph(el, key) {
 }
 
 /**
- * Crashed block (owner, 2026-11-08): crashed sessions from the last day, above
+ * Crashed block: crashed sessions from the last day, above
  * the needs-me list, in CRASHED orange. Fly there, or Dismiss (quiets it on
  * this device; it then shows as an ordinary wreck).
  */
@@ -261,9 +261,9 @@ function createCrashBlock(store, flyTo) {
 }
 
 /**
- * Parking Lot section (owner, 2026-11-08): the same list /pending shows, read
- * from GET /api/pending (PENDING.md, the ideas waiting room, discovery "Not
- * now" finds). Read-only here: tick items off in /pending. Items that point at
+ * Parking Lot section: the optional outside to-do list, read from
+ * GET /api/pending (see server/pending.mjs). Read-only here: tick items off in
+ * the tool that owns the list. Items that point at
  * a session get an Open button; the rest show where they live.
  */
 function createParkingLot(store) {
@@ -696,10 +696,10 @@ export function createPanels(rootEl, { store, galaxy = null, engine = null, diag
     const p = P.needs;
     const list = h('ol.hud-list.hud-needs', { 'aria-live': 'polite' });
     const empty = h('div.hud-empty', null, glyphEl('my-move'), h('span', { text: 'Nothing is waiting on you.' }));
-    // Crashed first: louder than needs-me (owner, 2026-11-08).
+    // Crashed first: louder than needs-me.
     p.body.append(createCrashBlock(store, flyTo));
     p.body.append(list, empty);
-    // Parking Lot (same list as /pending): everything else waiting on the owner.
+    // Parking Lot (the optional outside list): everything else waiting on the owner.
     p.body.append(createParkingLot(store));
     const keyed = createKeyedList(list, (rec, sid) => {
       const glyph = glyphEl('needs-me', 'is-needs');
@@ -1099,7 +1099,7 @@ export function createPanels(rootEl, { store, galaxy = null, engine = null, diag
         const T0 = store.totals || {}; const bm0 = T0.byMode || {};
         const aliveN = (bm0.working || 0) + (bm0['needs-me'] || 0) + (bm0['my-move'] || 0);
         setText(headSub, `${fmtInt(aliveN)} living branches · ${fmtInt((T0.sessions || 0) - aliveN)} roots · ${fmtInt(items.length)} leaves`);
-        const KIND = { memory: 'Memory', skill: 'Skill', rules: 'Project rules', decisions: 'Decision log', kit: 'Kit' };
+        const KIND = { memory: 'Memory', skill: 'Skill', rules: 'Project rules', decisions: 'Decision log', kit: 'Tool' };
         const recent = items.slice(0, 6).map((it) => {
           const li = h('li.hud-codex__item');
           li.append(
@@ -1114,9 +1114,9 @@ export function createPanels(rootEl, { store, galaxy = null, engine = null, diag
           ['Skills', fmtInt(c.skill)],
           ['Project rules', fmtInt(c.rules)],
           ['Decision logs', fmtInt(c.decisions)],
-          ['Kit (mods, apps, connectors…)', fmtInt(c.kit)],
+          ['Tools (mods, apps, connectors…)', fmtInt(c.kit)],
           ['Newest', items[0] ? `${items[0].name} · ${fmtAge(Date.now() / 1000 - items[0].mtime)} ago` : '—'],
-          ['How it grows', 'A new leaf grows each time a session saves a memory, skill, rule, decision or kit item.'],
+          ['How it grows', 'A new leaf grows each time a session saves a memory, skill, rule, decision or tool.'],
         ]);
         if (recent.length) actions.append(h('div.hud-codex__head', { text: 'Recently added or changed' }), h('ul.hud-codex', null, ...recent));
         setText(p.countEl, 'codex');
@@ -1288,7 +1288,7 @@ export function createPanels(rootEl, { store, galaxy = null, engine = null, diag
       const cell = h('div.hud-totals__state', { dataset: { mode: m }, title: MODE_WORD[m] }, glyphEl(stateGlyphKey({ state: { mode: m } })), n, h('span.hud-totals__w', { text: MODE_WORD[m] }));
       cells[m] = n;
       states.append(cell);
-      // Hover a tile (not Dead): list its sessions beside the panel (owner, 2026-11-08).
+      // Hover a tile (not Dead): list its sessions beside the panel.
       if (m !== 'dead') {
         cell.addEventListener('mouseenter', () => showList(m, cell));
         cell.addEventListener('mouseleave', () => hideSoon());

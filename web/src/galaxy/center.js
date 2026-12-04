@@ -1,10 +1,10 @@
-// Galactic center (owner decisions 2026-11-02 and 2026-11-08):
+// Galactic center:
 //
 //   Tree     the Tree of Knowledge (tree.js): canopy = live sessions, roots =
 //            dormant or dead sessions, leaves = saved knowledge. No labels.
 //   Me       a pearl-white star with four soft spikes: the owner. It orbits the
 //            tree. Threads run from it to every session that needs the owner.
-//   Moons    the owner's Parking Lot (same list as /pending) as small moons
+//   Moons    the optional Parking Lot list as small moons
 //            around "me": pearl for waiting on you, teal for ready when you
 //            are, dim grey for parked.
 //   Beams    a gold beam flies from a session that saved knowledge into the

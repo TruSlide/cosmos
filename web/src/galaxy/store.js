@@ -247,7 +247,7 @@ export function createClientStore({
     const is = rec?.state?.mode === MODE.NEEDS_ME;
     if (was !== is) emit('needs-me', { sid: rec?.id ?? prev?.id, entered: is, since: rec?.state?.since ?? null });
   }
-  // Rebirth (owner, 2026-11-08): a dying or dead session that comes back to life
+  // Rebirth: a dying or dead session that comes back to life
   // re-forms in a white-hole burst. sid -> data-clock time it came back.
   const rebornAt = new Map();
   const ALIVE = new Set([MODE.WORKING, MODE.NEEDS_ME, MODE.MY_MOVE]);
@@ -492,7 +492,7 @@ export function createClientStore({
     return a;
   }
 
-  // Crash alarm (owner, 2026-11-08): crashed sessions draw more attention than
+  // Crash alarm: crashed sessions draw more attention than
   // needs-me, for a day after the crash or until dismissed (kept on this device).
   const CRASH_ALARM_S = 86400;
   const DISMISS_KEY = 'cosmos.crash.dismissed';

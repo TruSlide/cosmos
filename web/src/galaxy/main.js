@@ -177,7 +177,7 @@ function boot() {
       } catch { /* the Codex keeps its last list */ }
     }
     loadKnowledge();
-    // Parking Lot moons around "me" (same list as /pending).
+    // Parking Lot moons around "me" (the optional outside list).
     async function loadParking() {
       try {
         const r = await fetch('/api/pending', { cache: 'no-store' });
@@ -187,7 +187,7 @@ function boot() {
     loadParking();
     setInterval(loadParking, 60000);
     setInterval(() => loadKnowledge(), 60000);
-    const KNOWLEDGE_FILE = /(\.claude\/kit\.md|\.claude\/projects\/[^/]+\/memory\/(?!MEMORY\.md$)[^/]+\.md|\.claude\/skills\/[^/]+\/SKILL\.md|(^|\/)CLAUDE\.md|(^|\/)DECISIONS\.md|playbook[^/]*\.md)$/i;
+    const KNOWLEDGE_FILE = /(\.claude\/projects\/[^/]+\/memory\/(?!MEMORY\.md$)[^/]+\.md|\.claude\/skills\/[^/]+\/SKILL\.md|(^|\/)CLAUDE\.md|(^|\/)DECISIONS\.md|playbook[^/]*\.md)$/i;
     store.on('event', (ev) => {
       if (ev?.type !== 'file-touch' || store.time.mode !== 'live') return;
       const d = ev.data || {};

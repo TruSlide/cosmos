@@ -1,4 +1,4 @@
-// Shared-file constellations (owner, 2026-11-08): faint lines between sessions
+// Shared-file constellations: faint lines between sessions
 // that edited the same files, so you can see which sessions touch the same
 // work. Sharing is fine (one job split over several sessions); the risk is two
 // LIVE sessions editing the same file at about the same time, because one can

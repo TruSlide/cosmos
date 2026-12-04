@@ -1,4 +1,4 @@
-// Nova: the moment a dying star collapses (death cycle, owner 2026-11-08).
+// Nova: the moment a dying star collapses (death cycle).
 //
 // One camera-facing quad at the system center: a white-blue flash, then a
 // torn, expanding shock shell that fades as it grows. Driven only by

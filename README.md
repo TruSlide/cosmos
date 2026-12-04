@@ -72,7 +72,7 @@ Then open **http://127.0.0.1:4747/web/galaxy.html**. The first start reads your 
 
 - The server listens on `127.0.0.1` only. Nothing is sent anywhere, except the text of one error when you click **Explain with Claude**.
 - Cosmos never writes to `~/.claude`, with one exception you confirm yourself: the Settings panel can change how long Claude Code keeps transcripts. It shows the exact change first and backs up your settings file before writing.
-- It also reads, never writes: your memories and skills under `~/.claude` (names and one-line descriptions only) for the Tree of Knowledge, and optionally a Parking Lot script (`COSMOS_PENDING_SCRIPT`) for the Needs me panel.
+- It also reads, never writes: your memories and skills under `~/.claude` (names and one-line descriptions only) for the Tree of Knowledge, and optionally a Parking Lot script (`COSMOS_PENDING_SCRIPT`) for the Needs me panel and a Markdown tool inventory (`COSMOS_KIT_FILE`) for extra leaves.
 - Mac notifications use `osascript` to show a banner; nothing else is run.
 - Its own cache lives in `cosmos/cache/` (session titles, file paths and numbers; never message text).
 

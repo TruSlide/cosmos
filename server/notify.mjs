@@ -1,4 +1,4 @@
-// Background notifications (owner, 2026-11-08): Cosmos only helps if you look
+// Background notifications: Cosmos only helps if you look
 // at it, so the server (which runs whether or not a Cosmos window is open)
 // posts a macOS notification when
 //

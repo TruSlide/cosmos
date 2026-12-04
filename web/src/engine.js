@@ -113,7 +113,7 @@ function installHuePreservingToneMap(outputPass) {
   mat.needsUpdate = true;
 }
 
-// Edge blur (owner, 2026-11-02): the middle of the screen stays fully sharp so
+// Edge blur: the middle of the screen stays fully sharp so
 // planets, moons and asteroids keep their detail; blur fades in only toward the
 // screen edges. Replaces the depth-of-field BokehPass, which blurred anything
 // nearer or farther than the star (and re-rendered the scene for depth).

@@ -74,12 +74,12 @@ test('context limit: rules, default, observed-peak raise', () => {
   assert.equal(contextLimit(null, DEFAULT_LIMITS), 200000);
 });
 test('arm prefix: longest root wins, worktrees fold into their repo', () => {
-  const roots = ['/u/P/atlas', '/u/P/Side Projects', '/u/P/Side Projects/side-project'];
-  assert.equal(longestPrefix('/u/P/atlas/art/showcase', roots), '/u/P/atlas');
+  const roots = ['/u/P/orion', '/u/P/Side Projects', '/u/P/Side Projects/side-project'];
+  assert.equal(longestPrefix('/u/P/orion/art/showcase', roots), '/u/P/orion');
   assert.equal(longestPrefix('/u/P/Side Projects/side-project', roots), '/u/P/Side Projects/side-project');
   assert.equal(longestPrefix('/u/P/Side Projects/cosmos', roots), '/u/P/Side Projects');
-  assert.equal(longestPrefix('/u/P/atlasly', roots), '/u/P/atlasly');
-  assert.equal(stripWorktree('/u/P/atlas/.claude/worktrees/zen-1/web'), '/u/P/atlas');
+  assert.equal(longestPrefix('/u/P/orionly', roots), '/u/P/orionly');
+  assert.equal(stripWorktree('/u/P/orion/.claude/worktrees/zen-1/web'), '/u/P/orion');
 });
 
 // ---------------------------------------------------------------- synthetic sessions
@@ -411,7 +411,7 @@ test('real: first full scan time and record invariants', { skip: !REAL }, async 
   const arms = new Map();
   for (const r of recs.values()) arms.set(r.arm.name, (arms.get(r.arm.name) || 0) + 1);
   console.log('# arms', JSON.stringify([...arms]));
-  for (const r of recs.values()) if (r.cwd && r.cwd.includes('/atlas/')) assert.equal(r.arm.name, 'atlas');
+  for (const r of recs.values()) if (r.cwd && r.cwd.includes('/orion/')) assert.equal(r.arm.name, 'orion');
 });
 
 test('real: state of currently running sessions is working, my-move or needs-me (dead only after a full idle day)', { skip: !REAL }, async () => {

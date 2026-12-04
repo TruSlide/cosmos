@@ -1,21 +1,18 @@
-// Parking Lot bridge (owner, 2026-11-08): Cosmos and /pending show the same list.
+// Parking Lot bridge: an optional outside to-do list shown in the Needs me panel.
 //
-//   Cosmos ← /pending   list() runs the Parking Lot collector that /pending uses
-//                       (~/.claude/skills/prompt-dictionary/scripts/pending.py --json)
-//                       and caches the result briefly. Read-only: the script only reads.
-//   /pending ← Cosmos   needs(model) is what GET /api/needs serves: the sessions that
-//                       need the owner right now, which pending.py adds to its list.
+//   list()        runs the script named by COSMOS_PENDING_SCRIPT (it must print the
+//                 Parking Lot JSON) and caches the result briefly. Read-only.
+//   needs(model)  is what GET /api/needs serves: the sessions that need the owner
+//                 right now, so another tool can add them to its own list.
 //
 // Nothing here writes a file.
 
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 
-// Optional: any script that prints the Parking Lot JSON. COSMOS_PENDING_SCRIPT overrides the default path;
-// without one, the Parking Lot section simply stays empty.
-const SCRIPT = process.env.COSMOS_PENDING_SCRIPT || path.join(os.homedir(), '.claude', 'skills', 'prompt-dictionary', 'scripts', 'pending.py');
+// Optional: any script that prints the Parking Lot JSON, named by COSMOS_PENDING_SCRIPT.
+// Without one, the Parking Lot section simply stays empty.
+const SCRIPT = process.env.COSMOS_PENDING_SCRIPT || '';
 const CACHE_S = 20;
 
 export function createPending({ script = SCRIPT, clock = () => Date.now() / 1000 } = {}) {
@@ -46,7 +43,7 @@ export function createPending({ script = SCRIPT, clock = () => Date.now() / 1000
   };
 }
 
-/** Sessions that need the owner now, for /pending (titles, wait start and the app link only). */
+/** Sessions that need the owner now, for an outside list (titles, wait start and the app link only). */
 export function needs(model) {
   if (!model) return { sessions: [] };
   const out = [];

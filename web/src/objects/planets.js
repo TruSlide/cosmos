@@ -276,7 +276,7 @@ const AGE_GLSL = /* glsl */ `
 const SURFACE_VERT = /* glsl */ `
   ${ORBIT_GLSL}
   ${NOISE_GLSL}
-  // Death cycle (owner, 2026-11-08): uDoom 0..1 breaks the world into crust
+  // Death cycle: uDoom 0..1 breaks the world into crust
   // plates (the same cells the fragment shader cuts along): each plate shrinks
   // toward its own center and drifts outward, so the planet comes apart.
   uniform float uDoom;

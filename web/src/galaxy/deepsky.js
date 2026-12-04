@@ -1,5 +1,4 @@
-// Deep sky: the far universe behind the galaxy (owner, 2026-11-02, reworked
-// 2026-11-08). Purely decorative: no picking, no labels.
+// Deep sky: the far universe behind the galaxy. Purely decorative: no picking, no labels.
 //
 // What is out there, all procedural and kept dim:
 //   galaxies          distant spirals, ellipticals and edge-on disks
